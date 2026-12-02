@@ -491,13 +491,13 @@ export function HomePage() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-6 relative">
-              <ImageMaskReveal className="relative min-h-[420px] md:min-h-[500px] rounded-2xl overflow-hidden border border-white/10">
+              <ImageMaskReveal className="relative w-full aspect-[1280/855] rounded-2xl overflow-hidden border border-[#C89D46]/30 bg-[#0B192C] shadow-2xl">
                 <SafeImage
-                  src="/src/assets/images/institutional_upseven_curadoria_1796229721554.jpg"
-                  alt="Atendimento personalizado e consultoria patrimonial na UP Seven Imóveis RJ"
-                  className="w-full h-full object-cover reveal-image-zoom hover:scale-105"
+                  src="/src/assets/images/retrato_paloma_fabio_oficial.jpg"
+                  alt="Paloma Brasil e Fábio Soares — Sócios da UP Seven Imóveis RJ"
+                  className="w-full h-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/55 via-transparent to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B192C]/15 via-transparent to-transparent pointer-events-none" />
               </ImageMaskReveal>
               <div className="hidden md:block absolute -bottom-4 -right-4 w-40 h-40 rounded-2xl border border-[#C89D46]/35 pointer-events-none" />
             </div>
