@@ -1,0 +1,330 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'jessicaq2204@gmail.com' ||
+        request.auth.token.email == 'admin@x.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedStringArray(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 600));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'tenantId', 'displayName', 'email', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'tenantId', 'displayName', 'email', 'createdAt']) &&
+        data.uid == userId &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        isBoundedString(data.displayName, 1, 120) &&
+        isBoundedString(data.email, 3, 180) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'name', 'email', 'interest', 'status', 'lgpdConsent', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'name', 'phone', 'email', 'interest', 'propertyTitle', 'region', 'source', 'status', 'notes', 'lgpdConsent', 'createdAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        isBoundedString(data.name, 2, 140) &&
+        isBoundedString(data.email, 3, 180) &&
+        isBoundedString(data.interest, 2, 120) &&
+        (!('phone' in data) || isBoundedString(data.phone, 0, 40)) &&
+        (!('propertyTitle' in data) || isBoundedString(data.propertyTitle, 0, 200)) &&
+        (!('region' in data) || isBoundedString(data.region, 0, 120)) &&
+        (!('source' in data) || isBoundedString(data.source, 0, 80)) &&
+        (!('notes' in data) || isBoundedString(data.notes, 0, 1000)) &&
+        data.status in ['Novo', 'Em atendimento', 'Agendado', 'Convertido', 'Perdido'] &&
+        data.lgpdConsent is bool &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'eventType', 'targetId', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'eventType', 'targetId', 'createdAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        data.eventType in ['page_view', 'property_view', 'whatsapp_click'] &&
+        isBoundedString(data.targetId, 1, 160) &&
+        data.createdAt == request.time;
+    }
+
+    function isValidProperty(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'code', 'slug', 'title', 'transactionType', 'propertyType', 'price', 'city', 'neighborhood', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'code', 'slug', 'title', 'transactionType', 'propertyType', 'price', 'city', 'neighborhood', 'regionSlug', 'address', 'builtArea', 'totalArea', 'bedrooms', 'suites', 'bathrooms', 'parkingSpaces', 'condoFee', 'iptu', 'description', 'features', 'differentials', 'images', 'videoUrl', 'virtualTourUrl', 'exclusive', 'featured', 'status', 'seoTitle', 'seoDescription', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        isBoundedString(data.code, 1, 40) &&
+        isBoundedString(data.slug, 1, 180) &&
+        isBoundedString(data.title, 2, 200) &&
+        data.transactionType in ['venda', 'locacao'] &&
+        data.propertyType in ['Apartamento', 'Cobertura', 'Casa', 'Terreno', 'Comercial'] &&
+        data.price is number && data.price >= 0 &&
+        isBoundedString(data.city, 1, 100) &&
+        isBoundedString(data.neighborhood, 1, 120) &&
+        data.status in ['published', 'draft', 'sold'] &&
+        (!('regionSlug' in data) || isBoundedString(data.regionSlug, 0, 120)) &&
+        (!('address' in data) || isBoundedString(data.address, 0, 240)) &&
+        (!('builtArea' in data) || (data.builtArea is number && data.builtArea >= 0)) &&
+        (!('totalArea' in data) || (data.totalArea is number && data.totalArea >= 0)) &&
+        (!('bedrooms' in data) || (data.bedrooms is number && data.bedrooms >= 0)) &&
+        (!('suites' in data) || (data.suites is number && data.suites >= 0)) &&
+        (!('bathrooms' in data) || (data.bathrooms is number && data.bathrooms >= 0)) &&
+        (!('parkingSpaces' in data) || (data.parkingSpaces is number && data.parkingSpaces >= 0)) &&
+        (!('condoFee' in data) || (data.condoFee is number && data.condoFee >= 0)) &&
+        (!('iptu' in data) || (data.iptu is number && data.iptu >= 0)) &&
+        (!('description' in data) || isBoundedString(data.description, 0, 5000)) &&
+        (!('features' in data) || isBoundedStringArray(data.features, 30)) &&
+        (!('differentials' in data) || isBoundedStringArray(data.differentials, 30)) &&
+        (!('images' in data) || isBoundedStringArray(data.images, 25)) &&
+        (!('videoUrl' in data) || isBoundedString(data.videoUrl, 0, 500)) &&
+        (!('virtualTourUrl' in data) || isBoundedString(data.virtualTourUrl, 0, 500)) &&
+        (!('exclusive' in data) || data.exclusive is bool) &&
+        (!('featured' in data) || data.featured is bool) &&
+        (!('seoTitle' in data) || isBoundedString(data.seoTitle, 0, 160)) &&
+        (!('seoDescription' in data) || isBoundedString(data.seoDescription, 0, 320)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll(['tenantId', 'brandName', 'updatedAt']) &&
+        data.keys().hasOnly(['tenantId', 'brandName', 'tagline', 'subTagline', 'instagramHandle', 'instagramUrl', 'whatsappNumber', 'email', 'creci', 'address', 'primaryColor', 'accentColor', 'heroTitle', 'heroSubtitle', 'updatedAt']) &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        isBoundedString(data.brandName, 1, 120) &&
+        (!('tagline' in data) || isBoundedString(data.tagline, 0, 200)) &&
+        (!('subTagline' in data) || isBoundedString(data.subTagline, 0, 200)) &&
+        (!('instagramHandle' in data) || isBoundedString(data.instagramHandle, 0, 100)) &&
+        (!('instagramUrl' in data) || isBoundedString(data.instagramUrl, 0, 300)) &&
+        (!('whatsappNumber' in data) || isBoundedString(data.whatsappNumber, 0, 30)) &&
+        (!('email' in data) || isBoundedString(data.email, 0, 180)) &&
+        (!('creci' in data) || isBoundedString(data.creci, 0, 60)) &&
+        (!('address' in data) || isBoundedString(data.address, 0, 240)) &&
+        (!('primaryColor' in data) || isBoundedString(data.primaryColor, 0, 20)) &&
+        (!('accentColor' in data) || isBoundedString(data.accentColor, 0, 20)) &&
+        (!('heroTitle' in data) || isBoundedString(data.heroTitle, 0, 200)) &&
+        (!('heroSubtitle' in data) || isBoundedString(data.heroSubtitle, 0, 400)) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGenericEditorial(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'published', 'updatedAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        data.published is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTenantScopedDoc(data) {
+      return data.keys().hasAll(['id', 'tenantId']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.tenantId, 1, 128);
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'tenantId', 'actor', 'action', 'resource', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'tenantId', 'actor', 'action', 'resource', 'createdAt']) &&
+        isValidId(data.id) &&
+        isBoundedString(data.tenantId, 1, 128) &&
+        isBoundedString(data.actor, 1, 180) &&
+        isBoundedString(data.action, 1, 120) &&
+        isBoundedString(data.resource, 1, 160) &&
+        data.createdAt == request.time;
+    }
+
+    // --- Collection Match Blocks ---
+
+    match /tenants/{tenantId} {
+      allow get: if isValidId(tenantId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(tenantId) && isAdmin() && isBoundedString(incoming().name, 1, 160);
+      allow delete: if isValidId(tenantId) && isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (isOwner(adminId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(adminId) && isAdmin() && isBoundedString(incoming().email, 3, 180);
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && (isOwner(userId) || isAdmin()) && isValidUserProfile(incoming(), userId) && incoming().createdAt == request.time;
+      allow update: if isValidId(userId) && isValidUserProfile(incoming(), userId) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName'])
+        )
+      );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if false;
+      allow create, update: if isValidId(settingId) && isAdmin() && isValidSiteSettings(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    match /properties/{propertyId} {
+      allow get: if isValidId(propertyId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isValidId(propertyId) && isAdmin() && isValidProperty(incoming()) && incoming().createdAt == request.time && incoming().updatedAt == request.time;
+      allow update: if isValidId(propertyId) && isAdmin() && isValidProperty(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(propertyId) && isAdmin();
+    }
+
+    match /developments/{developmentId} {
+      allow get: if isValidId(developmentId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(developmentId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(developmentId) && isAdmin();
+    }
+
+    match /regions/{regionId} {
+      allow get: if isValidId(regionId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(regionId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(regionId) && isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow get: if isValidId(articleId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(articleId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(articleId) && isAdmin();
+    }
+
+    match /marketReports/{reportId} {
+      allow get: if isValidId(reportId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(reportId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    match /videos/{videoId} {
+      allow get: if isValidId(videoId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(videoId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(videoId) && isAdmin();
+    }
+
+    match /instagramPosts/{postId} {
+      allow get: if isValidId(postId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(postId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(postId) && isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(testimonialId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(testimonialId) && isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(faqId) && isAdmin() && isValidGenericEditorial(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isValidId(faqId) && isAdmin();
+    }
+
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(leadId) && isValidLead(incoming()) && incoming().lgpdConsent == true && incoming().status == 'Novo' && incoming().createdAt == request.time;
+      allow update: if isValidId(leadId) && isAdmin() && isValidLead(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(leadId) && isAdmin();
+    }
+
+    match /analytics/{eventId} {
+      allow get: if isValidId(eventId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(eventId) && isValidAnalyticsEvent(incoming());
+      allow update, delete: if isValidId(eventId) && isAdmin();
+    }
+
+    match /landingPages/{pageId} {
+      allow get: if isValidId(pageId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(pageId) && isAdmin() && isValidGenericEditorial(incoming());
+      allow delete: if isValidId(pageId) && isAdmin();
+    }
+
+    match /campaigns/{campaignId} {
+      allow get: if isValidId(campaignId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(campaignId) && isAdmin() && isValidTenantScopedDoc(incoming());
+      allow delete: if isValidId(campaignId) && isAdmin();
+    }
+
+    match /media/{mediaId} {
+      allow get: if isValidId(mediaId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(mediaId) && isAdmin() && isValidTenantScopedDoc(incoming());
+      allow delete: if isValidId(mediaId) && isAdmin();
+    }
+
+    match /aiJobs/{jobId} {
+      allow get: if isValidId(jobId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(jobId) && isAdmin() && isValidTenantScopedDoc(incoming());
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+
+    match /profiles/{profileId} {
+      allow get: if isValidId(profileId) && (existing().published == true || isAdmin());
+      allow list: if existing().published == true || isAdmin();
+      allow create, update: if isValidId(profileId) && isAdmin() && isValidGenericEditorial(incoming());
+      allow delete: if isValidId(profileId) && isAdmin();
+    }
+  }
+}

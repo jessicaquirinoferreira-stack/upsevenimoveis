@@ -1,0 +1,6 @@
+{
+  "name": "UP Seven Imóveis RJ",
+  "description": "Plataforma imobiliária editorial de alto padrão da UP Seven Imóveis RJ. Seleção de imóveis exclusivos, empreendimentos, análises de mercado e guias da Barra da Tijuca, Recreio, Freguesia, Barra Olímpica e Zona Sul do Rio de Janeiro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

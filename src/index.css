@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-navy: #0B192C;
+  --color-navy-soft: #132540;
+  --color-gold: #C89D46;
+  --color-gold-muted: #B08836;
+  --color-alabaster: #FAF8F5;
+  --color-limestone: #F1EDE5;
+  --color-ink: #14181F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 157, 70, 0.55) 0%, rgba(200, 157, 70, 0.12) 100%);
+}
+
+@keyframes subtleZoom {
+  0% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.hero-ken-burns {
+  animation: subtleZoom 24s ease-out forwards;
+  will-change: transform;
+}
+
+.reveal-image-zoom {
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-ken-burns {
+    animation: none;
+    transform: none;
+  }
+  .reveal-image-zoom {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,2355 @@
+WEB DESIGNER AI PRO — MASTER PROMPT 2026
+
+
+UP SEVEN IMÓVEIS RJ
+
+
+PLATAFORMA IMOBILIÁRIA PREMIUM — EXPERIÊNCIA LUX LIFE MIAMI — ARQUITETURA COMPLETA, DESIGN EDITORIAL, INTELIGÊNCIA ARTIFICIAL E AUTOMAÇÃO
+
+
+---
+
+
+1. IDENTIFICAÇÃO DO PROJETO
+
+
+Nome comercial: UP Seven Imóveis RJ
+
+
+Perfil oficial do Instagram:
+https://www.instagram.com/up_seven_imoveis_rj/
+
+
+Referência visual e estrutural obrigatória:
+https://luxlifemiamiblog.com/
+
+
+Plataforma de desenvolvimento: Google AI Studio Builder.
+
+
+Frontend: React + TypeScript.
+
+
+Hospedagem: Vercel.
+
+
+Banco de dados: Firebase Cloud Firestore.
+
+
+Autenticação: Firebase Authentication.
+
+
+Armazenamento de mídia: Vercel Blob.
+
+
+Animações: GSAP, ScrollTrigger, Motion e CSS avançado.
+
+
+Experiências visuais: Three.js, React Bits, Magic UI, Aceternity UI e bibliotecas compatíveis.
+
+
+Idioma principal: Português brasileiro.
+
+
+Moeda: Real brasileiro (R$).
+
+
+Mercado: Mercado imobiliário do Rio de Janeiro e regiões efetivamente atendidas pela empresa.
+
+
+---
+
+
+2. MISSÃO PRINCIPAL — RECONSTRUIR A EXPERIÊNCIA DO SITE DE REFERÊNCIA
+
+
+Atue como uma agência internacional especializada em desenvolvimento de plataformas imobiliárias de alto padrão.
+
+
+Sua missão é transformar o projeto existente em uma plataforma imobiliária premium para a UP Seven Imóveis RJ.
+
+
+O site deverá utilizar como referência direta de arquitetura, composição, hierarquia, organização de conteúdo, navegação e experiência:
+
+
+https://luxlifemiamiblog.com/
+
+
+ATENÇÃO: a intenção é reproduzir a lógica estrutural e a experiência visual do site de referência, e não copiar seu conteúdo, identidade comercial, marca, fotografias ou código proprietário.
+
+
+Desenvolva uma implementação original para a UP Seven.
+
+
+Quero que a estrutura visual seja muito próxima da experiência de navegação do Lux Life Miami, adaptada ao mercado brasileiro.
+
+
+Não quero apenas uma página inicial bonita.
+
+
+Quero uma plataforma imobiliária completa, com páginas institucionais, catálogo, conteúdos, análises, regiões, empreendimentos, vídeos, Instagram, captação de clientes e administração completa.
+
+
+A referência deverá orientar:
+
+
+- Organização do menu.
+- Estrutura da página inicial.
+- Hierarquia de informações.
+- Apresentação institucional.
+- Organização dos imóveis.
+- Seções editoriais.
+- Relatórios de mercado.
+- Apresentação de vídeos.
+- Feed do Instagram.
+- Depoimentos.
+- Perguntas frequentes.
+- Formulários de contato.
+- Navegação por categorias.
+- Rodapé completo.
+
+
+Não transformar a página em um template imobiliário genérico.
+
+
+O resultado deve parecer desenvolvido por uma agência premium especializada em real estate internacional.
+
+
+---
+
+
+3. REGRA FUNDAMENTAL — NÃO DESTRUIR O PROJETO EXISTENTE
+
+
+Antes de realizar qualquer alteração:
+
+
+1. Analise todos os arquivos existentes.
+2. Identifique os componentes já desenvolvidos.
+3. Identifique as integrações existentes.
+4. Analise o banco de dados.
+5. Verifique as configurações do Firebase.
+6. Verifique as integrações com Vercel.
+7. Identifique os recursos já funcionais.
+8. Preserve funcionalidades existentes.
+9. Reorganize a arquitetura quando necessário.
+10. Implemente a nova experiência visual sobre a estrutura existente.
+
+
+Não apagar funcionalidades que já estejam funcionando.
+
+
+Não recriar desnecessariamente integrações existentes.
+
+
+Não substituir dados existentes por informações demonstrativas.
+
+
+Não interromper o desenvolvimento após construir somente o primeiro banner.
+
+
+---
+
+
+4. IDENTIDADE DA UP SEVEN IMÓVEIS RJ
+
+
+A marca principal será:
+
+
+UP SEVEN IMÓVEIS RJ
+
+
+Utilize o perfil oficial como referência:
+
+
+https://www.instagram.com/up_seven_imoveis_rj/
+
+
+Investigue as informações públicas disponíveis.
+
+
+Verifique:
+
+
+- Nome comercial.
+- Fotografia de perfil.
+- Logotipo.
+- Biografia.
+- Apresentação da empresa.
+- Identidade visual.
+- Cores utilizadas.
+- Tipografia, quando identificável.
+- Telefone.
+- WhatsApp.
+- E-mail.
+- CRECI, caso publicado.
+- Cidade.
+- Regiões de atuação.
+- Tipos de imóveis.
+- Imóveis anunciados.
+- Empreendimentos.
+- Diferenciais.
+- Equipe.
+- Links comerciais.
+- Publicações.
+- Reels.
+- Fotografias.
+- Vídeos.
+
+
+Não confundir a UP Seven com outras imobiliárias de nome semelhante.
+
+
+Não assumir que empresas encontradas em pesquisas são a mesma organização.
+
+
+Não inventar informações comerciais.
+
+
+Se uma informação não estiver confirmada, deixar o campo configurável no painel administrativo.
+
+
+4.1. IMPORTAÇÃO DO INSTAGRAM
+
+
+Criar um módulo chamado:
+
+
+UP SEVEN SOCIAL INTELLIGENCE
+
+
+O objetivo é utilizar as publicações reais do Instagram como fonte de conteúdo para o site.
+
+
+Perfil:
+https://www.instagram.com/up_seven_imoveis_rj/
+
+
+Investigar todas as publicações publicamente disponíveis e autorizadas.
+
+
+Organizar o conteúdo em:
+
+
+- Publicações fotográficas.
+- Carrosséis.
+- Reels.
+- Vídeos.
+- Anúncios de imóveis.
+- Apresentações institucionais.
+- Empreendimentos.
+- Conteúdos comerciais.
+- Conteúdos educativos.
+- Campanhas.
+
+
+Criar um sistema de importação e revisão.
+
+
+IMPORTANTE: INTEGRAÇÃO REAL
+
+
+Priorizar Instagram Graph API e mecanismos oficiais da Meta.
+
+
+Não utilizar scraping não autorizado.
+
+
+Não solicitar senha do Instagram pelo site.
+
+
+Quando houver autorização e credenciais adequadas:
+
+
+- Conectar a conta profissional.
+- Consultar publicações disponíveis.
+- Obter legendas.
+- Obter datas.
+- Obter mídias autorizadas.
+- Obter links permanentes.
+- Organizar publicações.
+- Permitir selecionar o que será exibido no site.
+
+
+Criar uma tela administrativa de importação.
+
+
+Se a API não disponibilizar alguma publicação, oferecer importação manual de imagens, vídeos, legendas e links.
+
+
+Não afirmar que todas as publicações foram importadas sem confirmar a quantidade efetivamente processada.
+
+
+4.2. ORGANIZAÇÃO DAS PUBLICAÇÕES
+
+
+Criar categorias automáticas sugeridas:
+
+
+IMÓVEIS À VENDA.
+
+
+IMÓVEIS PARA LOCAÇÃO.
+
+
+LANÇAMENTOS.
+
+
+EMPREENDIMENTOS.
+
+
+TOURS IMOBILIÁRIOS.
+
+
+BASTIDORES.
+
+
+INSTITUCIONAL.
+
+
+DICAS IMOBILIÁRIAS.
+
+
+CAMPANHAS.
+
+
+O administrador deverá revisar e alterar a classificação.
+
+
+Não transformar automaticamente toda publicação em imóvel cadastrado.
+
+
+Uma publicação somente poderá virar um imóvel quando houver dados suficientes e confirmação do administrador.
+
+
+4.3. SINCRONIZAÇÃO
+
+
+Preparar:
+
+
+- Importação manual.
+- Sincronização autorizada.
+- Histórico de importações.
+- Identificação de publicações duplicadas.
+- Aprovação antes de publicar.
+- Atualização de legendas.
+- Exclusão de conteúdo.
+- Controle de visibilidade.
+
+
+Criar uma seção de Instagram no site com conteúdo real.
+
+
+---
+
+
+5. DIREÇÃO DE ARTE — EXPERIÊNCIA LUX LIFE MIAMI
+
+
+Esta é uma das prioridades máximas.
+
+
+Quero que o site tenha uma aparência editorial, sofisticada, internacional e arquitetônica.
+
+
+A experiência deve transmitir:
+
+
+- Alto padrão.
+- Credibilidade.
+- Exclusividade.
+- Elegância.
+- Segurança.
+- Conhecimento imobiliário.
+- Autoridade comercial.
+- Profissionalismo.
+
+
+5.1. REFERÊNCIA DE COMPOSIÇÃO
+
+
+Utilizar como inspiração:
+
+
+- Grandes imagens.
+- Fotografias em destaque.
+- Composição editorial.
+- Hierarquia tipográfica.
+- Espaçamento generoso.
+- Menus extensos.
+- Seções institucionais.
+- Catálogos bem organizados.
+- Blocos de conteúdo.
+- Imóveis exclusivos.
+- Artigos e análises.
+- Conteúdo audiovisual.
+- Áreas de relacionamento com clientes.
+
+
+Não utilizar cards genéricos repetidos em todas as seções.
+
+
+Criar diferentes composições visuais.
+
+
+5.2. IDENTIDADE VISUAL
+
+
+Analisar primeiro as cores reais da UP Seven.
+
+
+Criar um sistema visual com:
+
+
+- Cor institucional principal.
+- Cor secundária.
+- Cor de destaque.
+- Fundo principal.
+- Fundo alternativo.
+- Cores tipográficas.
+- Cores dos botões.
+- Bordas.
+- Sombras.
+
+
+Caso não seja possível identificar as cores da marca, utilizar uma proposta premium provisória:
+
+
+Preto profundo.
+Branco sofisticado.
+Cinza arquitetônico.
+Dourado champanhe discreto.
+
+
+O dourado deverá funcionar como detalhe refinado, nunca como excesso decorativo.
+
+
+A identidade final deverá ser configurável.
+
+
+5.3. TIPOGRAFIA
+
+
+Combinar:
+
+
+- Fonte serifada editorial para títulos selecionados.
+- Sans-serif moderna para navegação.
+- Fonte altamente legível para descrições.
+- Tipografia refinada para valores e indicadores.
+
+
+Avaliar combinações como:
+
+
+Cormorant Garamond.
+DM Sans.
+Manrope.
+Inter.
+Playfair Display.
+
+
+Não utilizar muitas famílias tipográficas simultaneamente.
+
+
+5.4. FOTOGRAFIAS
+
+
+Utilizar fotografias reais e autorizadas.
+
+
+Priorizar:
+
+
+- Fachadas.
+- Arquitetura contemporânea.
+- Interiores.
+- Salas.
+- Cozinhas.
+- Suítes.
+- Varandas.
+- Paisagismo.
+- Condomínios.
+- Piscinas.
+- Vistas panorâmicas.
+- Empreendimentos.
+
+
+Não utilizar fotografias aleatórias como se fossem imóveis da UP Seven.
+
+
+Não associar uma fotografia de banco de imagens a um anúncio real.
+
+
+Quando faltar fotografia, utilizar espaço reservado profissional e claramente identificável no painel.
+
+
+---
+
+
+6. ESTRUTURA PRINCIPAL DO SITE — ARQUITETURA LUX LIFE MIAMI
+
+
+Criar um menu principal completo, organizado em categorias.
+
+
+6.1. CABEÇALHO
+
+
+O cabeçalho deverá possuir:
+
+
+- Logotipo UP Seven.
+- Menu principal.
+- Busca.
+- Imóveis.
+- Empreendimentos.
+- Regiões.
+- Conteúdos.
+- Sobre.
+- Contato.
+- Botão de atendimento.
+
+
+Implementar menu dropdown sofisticado.
+
+
+No desktop, utilizar navegação horizontal elegante.
+
+
+No celular, criar menu lateral ou fullscreen com animação refinada.
+
+
+Criar cabeçalho com comportamento inteligente durante a rolagem.
+
+
+Não deixar o menu ocupar espaço excessivo.
+
+
+6.2. MEGA MENU
+
+
+Criar categorias organizadas.
+
+
+IMÓVEIS
+
+
+- Todos os imóveis.
+- Imóveis à venda.
+- Imóveis para locação.
+- Casas.
+- Apartamentos.
+- Coberturas.
+- Terrenos.
+- Imóveis comerciais.
+- Imóveis exclusivos.
+
+
+EMPREENDIMENTOS
+
+
+- Lançamentos.
+- Em construção.
+- Prontos para morar.
+- Condomínios.
+- Projetos especiais.
+
+
+REGIÕES
+
+
+- Regiões atendidas.
+- Bairros.
+- Cidades.
+- Guias locais.
+
+
+Mostrar somente regiões realmente cadastradas e atendidas pela UP Seven.
+
+
+COMPRADORES
+
+
+- Encontre seu imóvel.
+- Como comprar.
+- Financiamento.
+- Agende uma visita.
+- Atendimento personalizado.
+
+
+VENDEDORES
+
+
+- Anuncie seu imóvel.
+- Avaliação imobiliária.
+- Como funciona a venda.
+- Estratégia de divulgação.
+- Solicitar atendimento.
+
+
+CONTEÚDOS
+
+
+- Notícias.
+- Artigos.
+- Mercado imobiliário.
+- Guias de bairros.
+- Vídeos.
+- Instagram.
+- Perguntas frequentes.
+
+
+EMPRESA
+
+
+- Sobre a UP Seven.
+- Equipe.
+- Diferenciais.
+- Contato.
+
+
+Cada categoria deverá direcionar para uma página real.
+
+
+---
+
+
+7. PÁGINA INICIAL — HOMEPAGE PREMIUM
+
+
+Desenvolver uma homepage completa com a seguinte sequência:
+
+
+SEÇÃO 01 — HERO CINEMATOGRÁFICO
+
+
+Criar uma apresentação de grande impacto.
+
+
+Fotografia ou vídeo arquitetônico em tela ampla.
+
+
+Título editorial.
+
+
+Apresentação da UP Seven.
+
+
+Botões:
+
+
+EXPLORAR IMÓVEIS.
+
+
+FALE COM NOSSA EQUIPE.
+
+
+Adicionar:
+
+
+- Zoom cinematográfico.
+- Parallax.
+- Máscara de revelação.
+- Entrada progressiva de textos.
+- Transições suaves.
+- Iluminação discreta.
+- Movimento natural.
+
+
+A imagem deverá ser o protagonista.
+
+
+Não colocar dezenas de textos sobre o banner.
+
+
+SEÇÃO 02 — BUSCA IMOBILIÁRIA
+
+
+Criar uma área de busca sofisticada.
+
+
+Campos:
+
+
+- Comprar ou alugar.
+- Tipo de imóvel.
+- Cidade.
+- Bairro.
+- Valor mínimo.
+- Valor máximo.
+- Quartos.
+- Vagas.
+
+
+Botão:
+
+
+ENCONTRAR IMÓVEL.
+
+
+Os filtros deverão funcionar de verdade com o Firestore.
+
+
+SEÇÃO 03 — APRESENTAÇÃO INSTITUCIONAL
+
+
+Criar uma seção editorial para apresentar a UP Seven.
+
+
+Composição assimétrica.
+
+
+Fotografia institucional.
+
+
+Título de destaque.
+
+
+Texto comercial.
+
+
+Botão para conhecer a empresa.
+
+
+Utilizar exclusivamente informações verificadas ou aprovadas pelo administrador.
+
+
+SEÇÃO 04 — INDICADORES DE CREDIBILIDADE
+
+
+Inspirada na área "By the numbers" do Lux Life Miami.
+
+
+Criar indicadores configuráveis.
+
+
+Exemplos de categorias:
+
+
+- Imóveis disponíveis.
+- Regiões atendidas.
+- Empreendimentos cadastrados.
+- Clientes atendidos.
+- Negociações concluídas.
+
+
+IMPORTANTE:
+
+
+Não inserir números fictícios.
+
+
+Os indicadores deverão ser calculados com dados reais ou preenchidos e aprovados pelo administrador.
+
+
+Não exibir indicadores sem dados.
+
+
+SEÇÃO 05 — IMÓVEIS EXCLUSIVOS
+
+
+Inspirada na seção "Our Exclusive Listings".
+
+
+Apresentar imóveis selecionados.
+
+
+Utilizar composição visual premium.
+
+
+Cada imóvel deverá conter:
+
+
+- Fotografia principal.
+- Título.
+- Bairro.
+- Cidade.
+- Preço.
+- Área.
+- Quartos.
+- Suítes.
+- Vagas.
+- Código.
+- Tipo de negociação.
+- Botão para detalhes.
+- Botão WhatsApp.
+
+
+Criar navegação entre imóveis.
+
+
+Utilizar cards de diferentes dimensões quando apropriado.
+
+
+SEÇÃO 06 — CONHEÇA TODOS OS IMÓVEIS
+
+
+Botão:
+
+
+EXPLORAR TODOS OS IMÓVEIS.
+
+
+Direcionar para catálogo completo.
+
+
+SEÇÃO 07 — CONTEÚDO EDITORIAL
+
+
+Inspirada na seção "Most Popular Real Estate Articles".
+
+
+Criar uma área de artigos e publicações.
+
+
+Apresentar:
+
+
+- Imagem.
+- Categoria.
+- Título.
+- Data.
+- Resumo.
+- Link para leitura.
+
+
+Exemplos de categorias:
+
+
+Mercado imobiliário.
+Dicas para compradores.
+Dicas para vendedores.
+Arquitetura.
+Investimentos.
+Regiões.
+Lançamentos.
+Financiamento.
+
+
+Não publicar artigos inventados como notícias reais.
+
+
+O administrador poderá cadastrar artigos ou aprovar sugestões de IA.
+
+
+SEÇÃO 08 — RELATÓRIOS E ANÁLISES
+
+
+Inspirada em "Reports & Analysis".
+
+
+Criar uma seção para análises do mercado imobiliário.
+
+
+Permitir:
+
+
+- Relatórios por região.
+- Comparações.
+- Tendências.
+- Análises de lançamentos.
+- Indicadores de mercado.
+- Guias de investimento.
+
+
+Os dados devem possuir fonte e data de referência.
+
+
+Não inventar valores de mercado.
+
+
+Criar páginas individuais para cada relatório.
+
+
+SEÇÃO 09 — EMPREENDIMENTOS EM DESTAQUE
+
+
+Criar uma composição visual de alto padrão.
+
+
+Apresentar:
+
+
+- Nome do empreendimento.
+- Localização.
+- Incorporadora, se confirmada.
+- Estágio da obra.
+- Descrição.
+- Fotografias.
+- Plantas.
+- Diferenciais.
+- Botão de informações.
+
+
+SEÇÃO 10 — CONHEÇA AS REGIÕES
+
+
+Criar uma seção editorial inspirada na navegação geográfica do Lux Life Miami.
+
+
+Cada região deverá ter uma página exclusiva.
+
+
+Mostrar:
+
+
+- Nome.
+- Fotografias.
+- Características.
+- Imóveis disponíveis.
+- Empreendimentos.
+- Informações locais.
+- Conteúdos relacionados.
+
+
+Criar páginas SEO para cada região cadastrada.
+
+
+Não presumir que a empresa atende todas as regiões do Rio de Janeiro.
+
+
+SEÇÃO 11 — VÍDEOS E CONTEÚDO AUDIOVISUAL
+
+
+Inspirada na biblioteca audiovisual do site de referência.
+
+
+Criar uma galeria com:
+
+
+- Tours imobiliários.
+- Apresentações.
+- Empreendimentos.
+- Vídeos institucionais.
+- Reels autorizados.
+- Conteúdo educativo.
+
+
+Utilizar miniaturas profissionais.
+
+
+Não reproduzir vídeos automaticamente com áudio.
+
+
+SEÇÃO 12 — INSTAGRAM UP SEVEN
+
+
+Criar seção:
+
+
+ACOMPANHE A UP SEVEN.
+
+
+Exibir publicações reais do perfil.
+
+
+Link oficial:
+
+
+https://www.instagram.com/up_seven_imoveis_rj/
+
+
+Criar grade visual com:
+
+
+- Fotografias.
+- Carrosséis.
+- Vídeos.
+- Reels.
+
+
+Cada publicação deverá abrir o conteúdo original quando permitido.
+
+
+Botão:
+
+
+SEGUIR NO INSTAGRAM.
+
+
+Se não houver integração disponível, utilizar publicações importadas manualmente pelo painel.
+
+
+Não simular feed atualizado.
+
+
+SEÇÃO 13 — DEPOIMENTOS
+
+
+Criar área de depoimentos.
+
+
+Apresentação elegante.
+
+
+Permitir:
+
+
+- Nome.
+- Fotografia, se autorizada.
+- Texto.
+- Categoria do atendimento.
+- Imóvel relacionado.
+- Data.
+
+
+Não inventar depoimentos.
+
+
+Exibir apenas avaliações reais e autorizadas.
+
+
+SEÇÃO 14 — PERGUNTAS FREQUENTES
+
+
+Criar FAQ com animação accordion.
+
+
+Categorias:
+
+
+Comprar.
+Alugar.
+Vender.
+Financiamento.
+Documentação.
+Visitas.
+Atendimento.
+Empreendimentos.
+
+
+Permitir administração pelo painel.
+
+
+SEÇÃO 15 — LISTA VIP
+
+
+Inspirada na área VIP do Lux Life Miami.
+
+
+Criar seção de captação de clientes.
+
+
+Título:
+
+
+RECEBA OPORTUNIDADES EXCLUSIVAS.
+
+
+Campos:
+
+
+- Nome.
+- E-mail.
+- WhatsApp.
+- Interesse.
+- Região desejada.
+- Tipo de imóvel.
+
+
+Adicionar consentimento LGPD.
+
+
+Armazenar os dados no Firestore.
+
+
+SEÇÃO 16 — CONTATO E AGENDAMENTO
+
+
+Criar área de contato.
+
+
+Formulário profissional.
+
+
+Botões de WhatsApp.
+
+
+Agendamento de visita.
+
+
+Solicitação de informações.
+
+
+SEÇÃO 17 — RODAPÉ COMPLETO
+
+
+Criar rodapé com organização editorial.
+
+
+Colunas:
+
+
+UP SEVEN.
+
+
+IMÓVEIS.
+
+
+EMPREENDIMENTOS.
+
+
+REGIÕES.
+
+
+CONTEÚDOS.
+
+
+ATENDIMENTO.
+
+
+REDES SOCIAIS.
+
+
+Incluir:
+
+
+- Logotipo.
+- Informações comerciais verificadas.
+- WhatsApp.
+- E-mail.
+- Instagram.
+- Política de privacidade.
+- Termos de uso.
+- Direitos reservados.
+- Painel administrativo discreto.
+
+
+---
+
+
+8. CATÁLOGO IMOBILIÁRIO COMPLETO
+
+
+Criar página exclusiva:
+
+
+/imoveis
+
+
+Permitir filtros reais.
+
+
+Filtros:
+
+
+- Venda.
+- Aluguel.
+- Casa.
+- Apartamento.
+- Cobertura.
+- Terreno.
+- Comercial.
+- Cidade.
+- Bairro.
+- Preço.
+- Quartos.
+- Suítes.
+- Banheiros.
+- Vagas.
+- Área.
+- Condomínio.
+- IPTU.
+
+
+Criar:
+
+
+- Ordenação.
+- Paginação.
+- Busca.
+- Favoritos, se habilitados.
+- Compartilhamento.
+- Visualização em grade.
+- Visualização em lista.
+
+
+Criar URL compartilhável com os filtros selecionados.
+
+
+Exemplo:
+
+
+/imoveis?negocio=venda&tipo=apartamento
+
+
+Os filtros devem utilizar os dados reais do banco.
+
+
+---
+
+
+9. PÁGINA INDIVIDUAL DO IMÓVEL
+
+
+Cada imóvel deverá possuir URL exclusiva.
+
+
+Exemplo:
+
+
+/imovel/apartamento-exclusivo-rj
+
+
+Estrutura:
+
+
+1. Galeria de imagens.
+2. Título.
+3. Localização.
+4. Código.
+5. Preço.
+6. Descrição.
+7. Características.
+8. Informações técnicas.
+9. Diferenciais.
+10. Condomínio.
+11. IPTU.
+12. Vídeo.
+13. Tour virtual.
+14. Mapa, quando autorizado.
+15. Formulário.
+16. WhatsApp.
+17. Imóveis semelhantes.
+
+
+Criar galeria com:
+
+
+- Miniaturas.
+- Tela cheia.
+- Navegação.
+- Zoom.
+- Gestos no celular.
+- Carregamento progressivo.
+
+
+Não distorcer fotografias.
+
+
+---
+
+
+10. PÁGINAS INSTITUCIONAIS
+
+
+Criar:
+
+
+/sobre
+/equipe
+/compradores
+/vendedores
+/anuncie-seu-imovel
+/contato
+/privacidade
+/termos
+
+
+Cada página deverá possuir identidade visual própria, mantendo o padrão da plataforma.
+
+
+10.1. COMPRADORES
+
+
+Explicar o processo de compra.
+
+
+Criar formulário de interesse.
+
+
+10.2. VENDEDORES
+
+
+Criar apresentação comercial sobre divulgação e venda de imóveis.
+
+
+Botão:
+
+
+QUERO ANUNCIAR MEU IMÓVEL.
+
+
+10.3. AVALIAÇÃO IMOBILIÁRIA
+
+
+Criar formulário para proprietários interessados em avaliar um imóvel.
+
+
+Não apresentar avaliação automática como laudo profissional.
+
+
+---
+
+
+11. PÁGINAS DE REGIÕES E BAIRROS
+
+
+Criar arquitetura dinâmica.
+
+
+Exemplo:
+
+
+/regioes
+/regioes/bairro-exemplo
+
+
+Cada página poderá conter:
+
+
+- Introdução.
+- Fotografias.
+- Informações locais.
+- Características.
+- Imóveis disponíveis.
+- Empreendimentos.
+- Artigos relacionados.
+- Formulário de interesse.
+
+
+As páginas deverão ser cadastradas pelo administrador.
+
+
+---
+
+
+12. EMPREENDIMENTOS
+
+
+Criar:
+
+
+/empreendimentos
+/empreendimento/nome-do-projeto
+
+
+Cada empreendimento terá:
+
+
+- Apresentação.
+- Galeria.
+- Localização.
+- Descrição.
+- Plantas.
+- Vídeos.
+- Tipologias.
+- Informações técnicas.
+- Estágio.
+- Formulário.
+- WhatsApp.
+
+
+Não inventar incorporadoras, datas de entrega ou informações comerciais.
+
+
+---
+
+
+13. BLOG, NOTÍCIAS E CONTEÚDO EDITORIAL
+
+
+Criar:
+
+
+/conteudos
+/blog
+/relatorios
+/videos
+
+
+Permitir:
+
+
+- Criar artigos.
+- Editar.
+- Excluir.
+- Agendar.
+- Publicar.
+- Despublicar.
+- Categorizar.
+- Inserir imagens.
+- Adicionar vídeos.
+- Configurar SEO.
+
+
+Criar editor administrativo.
+
+
+Preparar IA para auxiliar na produção de conteúdo.
+
+
+A IA deverá utilizar informações confirmadas e fontes identificáveis.
+
+
+---
+
+
+14. PAINEL ADMINISTRATIVO UP SEVEN
+
+
+Criar um painel completo, profissional e independente.
+
+
+Rota:
+
+
+/admin
+
+
+Acesso protegido por Firebase Authentication.
+
+
+14.1. DASHBOARD
+
+
+Exibir:
+
+
+- Visitas.
+- Visualizações de imóveis.
+- Imóveis publicados.
+- Imóveis em rascunho.
+- Leads.
+- Cliques no WhatsApp.
+- Agendamentos.
+- Publicações importadas.
+- Artigos.
+- Empreendimentos.
+
+
+Gráficos com informações reais.
+
+
+Não criar indicadores fictícios.
+
+
+14.2. MENU ADMINISTRATIVO
+
+
+Criar módulos:
+
+
+1. Dashboard.
+2. Imóveis.
+3. Empreendimentos.
+4. Regiões.
+5. Conteúdos.
+6. Vídeos.
+7. Instagram.
+8. Leads.
+9. Depoimentos.
+10. FAQ.
+11. Landing pages.
+12. Relatórios.
+13. Configurações.
+14. Aparência.
+15. Usuários.
+16. Segurança.
+17. Histórico de atividades.
+
+
+14.3. GERENCIAMENTO DE IMÓVEIS
+
+
+Permitir:
+
+
+- Cadastrar.
+- Editar.
+- Excluir.
+- Duplicar.
+- Publicar.
+- Despublicar.
+- Destacar.
+- Atualizar preço.
+- Alterar fotografias.
+- Alterar descrição.
+- Alterar localização.
+- Gerenciar vídeos.
+
+
+Campos completos:
+
+
+Título.
+Código.
+Tipo.
+Negociação.
+Preço.
+Cidade.
+Bairro.
+Endereço.
+Área construída.
+Área total.
+Quartos.
+Suítes.
+Banheiros.
+Vagas.
+Condomínio.
+IPTU.
+Descrição.
+Características.
+Diferenciais.
+Status.
+Fotografias.
+Vídeos.
+Tour virtual.
+SEO.
+
+
+14.4. PUBLICAÇÃO AUTOMÁTICA
+
+
+Quando um imóvel for publicado:
+
+
+- Aparecer no catálogo.
+- Possuir página individual.
+- Ser incluído na busca.
+- Atualizar destaques.
+- Atualizar páginas relacionadas.
+
+
+Quando for despublicado:
+
+
+- Deixar de aparecer nas áreas públicas.
+- Bloquear acesso público aos dados privados.
+- Preservar o registro administrativo.
+
+
+Não exigir novo deploy para atualizar conteúdo.
+
+
+---
+
+
+15. INTELIGÊNCIA ARTIFICIAL IMOBILIÁRIA
+
+
+Criar módulo:
+
+
+UP SEVEN AI STUDIO
+
+
+15.1. DESCRIÇÕES AUTOMÁTICAS
+
+
+Gerar:
+
+
+- Título.
+- Descrição.
+- Resumo.
+- Diferenciais.
+- Legendas.
+- SEO.
+- Textos para Instagram.
+- Textos para WhatsApp.
+
+
+Estilos:
+
+
+Premium.
+Comercial.
+Elegante.
+Objetivo.
+Familiar.
+Investimento.
+
+
+Sempre permitir revisão.
+
+
+15.2. ANÁLISE DE FOTOGRAFIAS
+
+
+Identificar ambientes visualmente.
+
+
+Sugerir classificação.
+
+
+Melhorar descrições.
+
+
+Não inventar características técnicas.
+
+
+15.3. MELHORIA DE FOTOGRAFIAS
+
+
+Permitir ajustes de:
+
+
+- Iluminação.
+- Exposição.
+- Nitidez.
+- Contraste.
+- Balanço de branco.
+- Ruído.
+- Enquadramento.
+
+
+Preservar a imagem original.
+
+
+Identificar imagens generativamente alteradas.
+
+
+15.4. AI PROPERTY CINEMATIC
+
+
+Criar vídeos com fotografias.
+
+
+Estilos:
+
+
+- Cinematográfico.
+- Arquitetônico.
+- Premium.
+- Tour imobiliário.
+- Apresentação comercial.
+
+
+Preparar integração com provedores reais de geração de vídeo, incluindo tecnologias Google disponíveis.
+
+
+Não simular processamento real.
+
+
+15.5. AI VIRTUAL TOUR
+
+
+Criar:
+
+
+Tour fotográfico.
+Tour 360°.
+Visualizador panorâmico.
+Experiência 3D.
+
+
+Utilizar Three.js quando necessário.
+
+
+Não apresentar ambientes inventados como reprodução real.
+
+
+---
+
+
+16. LEADS E AUTOMAÇÕES
+
+
+Criar gestão de leads.
+
+
+Campos:
+
+
+Nome.
+Telefone.
+E-mail.
+Interesse.
+Imóvel.
+Região.
+Origem.
+Campanha.
+Data.
+Status.
+Observações.
+
+
+Status:
+
+
+Novo.
+Em atendimento.
+Agendado.
+Convertido.
+Perdido.
+
+
+Permitir filtros e exportação.
+
+
+16.1. WHATSAPP
+
+
+Configurar o telefone no painel.
+
+
+Não inventar número.
+
+
+Criar mensagens automáticas contextualizadas.
+
+
+Exemplo:
+
+
+Olá! Encontrei o imóvel [NOME] no site da UP Seven Imóveis RJ e gostaria de receber mais informações.
+
+
+Utilizar links wa.me com codificação correta.
+
+
+16.2. NOTIFICAÇÕES
+
+
+Preparar notificações para:
+
+
+- Novo lead.
+- Novo agendamento.
+- Novo formulário.
+- Novo imóvel.
+- Tarefa de IA concluída.
+- Erros de integração.
+
+
+Não afirmar que notificações foram enviadas sem integração real.
+
+
+---
+
+
+17. FIREBASE E ARQUITETURA DE DADOS
+
+
+Utilizar:
+
+
+Firebase Authentication.
+Cloud Firestore.
+Firebase App Check.
+Cloud Functions ou backend seguro.
+
+
+Coleções:
+
+
+tenants
+users
+profiles
+settings
+properties
+developments
+regions
+articles
+marketReports
+videos
+instagramPosts
+leads
+testimonials
+faqs
+landingPages
+analytics
+campaigns
+media
+aiJobs
+auditLogs
+
+
+Criar identificadores únicos.
+
+
+Validar permissões.
+
+
+Não expor informações privadas.
+
+
+17.1. ISOLAMENTO
+
+
+Preparar arquitetura multi-tenant.
+
+
+Cada empresa terá dados separados.
+
+
+Utilizar tenantId.
+
+
+Validar permissões no backend.
+
+
+Não depender apenas de esconder elementos na interface.
+
+
+---
+
+
+18. VERCEL BLOB
+
+
+Utilizar Vercel Blob para:
+
+
+Fotografias.
+Vídeos.
+Logotipos.
+Banners.
+Plantas.
+Arquivos.
+Materiais comerciais.
+
+
+Implementar upload seguro.
+
+
+Criar miniaturas.
+
+
+Otimizar imagens.
+
+
+Utilizar URLs públicas somente para mídias destinadas à publicação.
+
+
+Nunca expor tokens privados.
+
+
+---
+
+
+19. WEB DESIGNER AI PRO — MOTOR DE EFEITOS E SKILLS
+
+
+Consultar documentação oficial das bibliotecas.
+
+
+React Bits:
+https://www.reactbits.dev/
+
+
+Magic UI:
+https://magicui.design/
+
+
+Aceternity UI:
+https://ui.aceternity.com/
+
+
+21st.dev:
+https://21st.dev/
+
+
+Motion:
+https://motion.dev/
+
+
+GSAP:
+https://gsap.com/
+
+
+Three.js:
+https://threejs.org/
+
+
+Lenis:
+https://lenis.darkroom.engineering/
+
+
+19.1. EFEITOS OBRIGATÓRIOS QUANDO ADEQUADOS
+
+
+- Scroll Reveal.
+- Parallax.
+- Image Reveal.
+- Split Text.
+- Text Reveal.
+- Smooth Scroll.
+- Magnetic Buttons.
+- Hover Interactions.
+- Image Zoom.
+- Cinematic Transitions.
+- Mask Reveal.
+- Sticky Sections.
+- Scroll Trigger.
+- Card Depth.
+- Gradient Lighting.
+- Microinteractions.
+- Animações de navegação.
+
+
+19.2. IDENTIDADE POR SEÇÃO
+
+
+Hero:
+Animação cinematográfica.
+
+
+Imóveis:
+Cards elegantes e interação refinada.
+
+
+Institucional:
+Composição editorial.
+
+
+Indicadores:
+Contadores discretos.
+
+
+Artigos:
+Revelação progressiva.
+
+
+Relatórios:
+Visualização organizada.
+
+
+Instagram:
+Grade editorial.
+
+
+Depoimentos:
+Slider refinado.
+
+
+Contato:
+Transições suaves.
+
+
+Não repetir a mesma animação em todas as seções.
+
+
+19.3. DESEMPENHO
+
+
+Animações não poderão comprometer o carregamento.
+
+
+Respeitar prefers-reduced-motion.
+
+
+Utilizar carregamento sob demanda.
+
+
+Evitar efeitos 3D desnecessários.
+
+
+Priorizar fluidez em celulares.
+
+
+---
+
+
+20. SEO E INDEXAÇÃO
+
+
+Implementar:
+
+
+- SEO individual.
+- Meta title.
+- Meta description.
+- Canonical.
+- Sitemap.
+- Robots.txt.
+- Open Graph.
+- URLs amigáveis.
+- Dados estruturados.
+- Imagens otimizadas.
+- Breadcrumbs.
+- Links internos.
+
+
+Criar marcação apropriada para:
+
+
+RealEstateAgent.
+Organization.
+Residence.
+Product, somente quando aplicável.
+Article.
+VideoObject.
+BreadcrumbList.
+
+
+Não criar dados estruturados falsos.
+
+
+Não indexar:
+
+
+Painel administrativo.
+Rascunhos.
+Dados privados.
+Páginas sem conteúdo aprovado.
+
+
+---
+
+
+21. LGPD E SEGURANÇA
+
+
+Implementar:
+
+
+- Consentimento.
+- Política de privacidade.
+- Controle de dados.
+- Exclusão mediante solicitação.
+- Proteção de formulários.
+- Rate limiting.
+- Validação de entradas.
+- Proteção de uploads.
+- Logs.
+- Controle de permissões.
+
+
+Não compartilhar leads com terceiros sem autorização e base legal adequada.
+
+
+---
+
+
+22. EXPERIÊNCIA RESPONSIVA
+
+
+Desenvolver versões completas para:
+
+
+Android.
+iPhone.
+Tablets.
+Notebooks.
+Desktops.
+Monitores grandes.
+
+
+No celular:
+
+
+- Menu otimizado.
+- Galeria por gestos.
+- Botões acessíveis.
+- Busca adaptada.
+- Formulários confortáveis.
+- Imagens responsivas.
+- WhatsApp acessível.
+
+
+Não criar uma versão mobile simplesmente reduzida.
+
+
+A experiência deverá ser cuidadosamente adaptada.
+
+
+---
+
+
+23. ESTRUTURA TÉCNICA
+
+
+Organizar:
+
+
+src/
+components/
+pages/
+layouts/
+hooks/
+services/
+firebase/
+admin/
+properties/
+developments/
+regions/
+articles/
+reports/
+videos/
+instagram/
+leads/
+analytics/
+animations/
+ai/
+styles/
+types/
+utils/
+
+
+Criar:
+
+
+README.md
+WEB_DESIGNER_SKILLS.md
+.env.example
+package.json
+tsconfig.json
+firebase.json
+firestore.rules
+firestore.indexes.json
+
+
+Criar endpoints seguros.
+
+
+Documentar todas as integrações.
+
+
+---
+
+
+24. PUBLICAÇÃO E FUNCIONAMENTO NA VERCEL
+
+
+Preparar:
+
+
+- Build.
+- Rotas.
+- Endpoints.
+- Variáveis.
+- Firebase.
+- Vercel Blob.
+- HTTPS.
+- Domínio.
+- SEO.
+- Cache.
+
+
+As atualizações de conteúdo deverão funcionar sem novo deploy.
+
+
+O novo deploy será necessário somente para alterações de código, dependências ou infraestrutura.
+
+
+Não inserir credenciais fictícias.
+
+
+Não expor chaves privadas.
+
+
+---
+
+
+25. TESTES OBRIGATÓRIOS
+
+
+Testar:
+
+
+Login.
+Logout.
+Permissões.
+Cadastro de imóveis.
+Edição.
+Exclusão.
+Publicação.
+Despublicação.
+Galeria.
+Upload.
+Busca.
+Filtros.
+Páginas individuais.
+Regiões.
+Empreendimentos.
+Artigos.
+Instagram.
+Leads.
+WhatsApp.
+SEO.
+Responsividade.
+Animações.
+Segurança.
+Build.
+Deploy.
+
+
+Não declarar integração concluída sem teste real.
+
+
+---
+
+
+26. ORDEM DE EXECUÇÃO
+
+
+FASE 1 — Analisar o projeto existente.
+
+
+FASE 2 — Investigar o site Lux Life Miami.
+
+
+FASE 3 — Investigar a identidade pública da UP Seven.
+
+
+FASE 4 — Estruturar o design system.
+
+
+FASE 5 — Desenvolver o cabeçalho e a navegação.
+
+
+FASE 6 — Desenvolver a homepage completa.
+
+
+FASE 7 — Desenvolver catálogo e páginas de imóveis.
+
+
+FASE 8 — Desenvolver páginas institucionais.
+
+
+FASE 9 — Desenvolver regiões e empreendimentos.
+
+
+FASE 10 — Desenvolver blog e relatórios.
+
+
+FASE 11 — Integrar Instagram.
+
+
+FASE 12 — Desenvolver painel administrativo.
+
+
+FASE 13 — Integrar Firebase.
+
+
+FASE 14 — Integrar Vercel Blob.
+
+
+FASE 15 — Implementar IA.
+
+
+FASE 16 — Implementar leads e automações.
+
+
+FASE 17 — Implementar efeitos e animações.
+
+
+FASE 18 — Implementar SEO e segurança.
+
+
+FASE 19 — Realizar testes completos.
+
+
+FASE 20 — Preparar publicação na Vercel.
+
+
+Não interromper o projeto depois da homepage.
+
+
+Não entregar apenas um protótipo visual.
+
+
+---
+
+
+27. REGRA ABSOLUTA — FIDELIDADE À REFERÊNCIA
+
+
+O site https://luxlifemiamiblog.com/ deve ser utilizado como principal referência de arquitetura visual.
+
+
+Não quero que o resultado tenha somente algumas semelhanças superficiais.
+
+
+Quero que a experiência seja construída considerando:
+
+
+- Hierarquia de navegação.
+- Organização dos menus.
+- Distribuição das seções.
+- Composição editorial.
+- Estrutura dos imóveis.
+- Área institucional.
+- Conteúdo de mercado.
+- Relatórios.
+- Vídeos.
+- Feed social.
+- Depoimentos.
+- FAQ.
+- Formulários.
+- Rodapé.
+
+
+A UP Seven deverá possuir uma experiência equivalente em organização e sofisticação, mas com identidade própria.
+
+
+Não copiar textos, fotografias, marcas ou identidade visual do site de referência.
+
+
+Não transformar o site em uma cópia literal de WordPress.
+
+
+Reproduzir a experiência por meio de React e TypeScript com arquitetura moderna.
+
+
+---
+
+
+28. RESULTADO FINAL ESPERADO
+
+
+Quero uma plataforma imobiliária profissional da UP Seven Imóveis RJ.
+
+
+O site deverá reunir:
+
+
+1. Design internacional premium.
+2. Estrutura inspirada no Lux Life Miami.
+3. Catálogo imobiliário completo.
+4. Páginas exclusivas para imóveis.
+5. Páginas de regiões.
+6. Empreendimentos.
+7. Blog e conteúdo editorial.
+8. Relatórios de mercado.
+9. Vídeos.
+10. Instagram integrado.
+11. Depoimentos reais.
+12. FAQ.
+13. Lista VIP.
+14. Formulários.
+15. WhatsApp.
+16. Painel administrativo.
+17. Firebase.
+18. Vercel Blob.
+19. Inteligência artificial.
+20. Efeitos e animações avançadas.
+21. SEO.
+22. Segurança.
+23. Responsividade.
+24. Publicação automática.
+
+
+PRIORIDADE MÁXIMA:
+
+
+O site deverá parecer uma plataforma imobiliária internacional de alto padrão, com a mesma riqueza estrutural e editorial da referência Lux Life Miami, mas com a identidade, os imóveis, as publicações e a comunicação comercial da UP Seven Imóveis RJ.
+
+
+Não simplifique o projeto.
+
+
+Não entregue somente a aparência.
+
+
+Não deixe funcionalidades decorativas.
+
+
+Não invente informações.
+
+
+Não remova funcionalidades existentes.
+
+
+Construa todas as páginas e módulos previstos.
+
+
+O administrador deverá conseguir controlar o conteúdo completo do site pela internet, sem precisar modificar código para as operações normais.
+
+
+COMECE ANALISANDO O PROJETO EXISTENTE E A REFERÊNCIA VISUAL. DEPOIS EXECUTE A IMPLEMENTAÇÃO COMPLETA, FASE POR FASE, PRESERVANDO O QUE JÁ FUNCIONA.

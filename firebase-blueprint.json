@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "Tenant": {
+      "title": "Tenant",
+      "description": "Multi-tenant organization record for UP Seven Imóveis RJ.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "active", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account metadata (non-privileged).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "tenantId", "displayName", "email", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurable brand, contact, appearance, and social integration settings.",
+      "type": "object",
+      "properties": {
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "brandName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "subTagline": { "type": "string", "maxLength": 200 },
+        "instagramHandle": { "type": "string", "maxLength": 100 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 180 },
+        "creci": { "type": "string", "maxLength": 60 },
+        "address": { "type": "string", "maxLength": 240 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "heroTitle": { "type": "string", "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tenantId", "brandName", "updatedAt"]
+    },
+    "Property": {
+      "title": "Property",
+      "description": "Real estate listing for sale or rent managed by UP Seven.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 40 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "title": { "type": "string", "maxLength": 200 },
+        "transactionType": { "type": "string", "enum": ["venda", "locacao"] },
+        "propertyType": { "type": "string", "enum": ["Apartamento", "Cobertura", "Casa", "Terreno", "Comercial"] },
+        "price": { "type": "number" },
+        "city": { "type": "string", "maxLength": 100 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "regionSlug": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "builtArea": { "type": "number" },
+        "totalArea": { "type": "number" },
+        "bedrooms": { "type": "number" },
+        "suites": { "type": "number" },
+        "bathrooms": { "type": "number" },
+        "parkingSpaces": { "type": "number" },
+        "condoFee": { "type": "number" },
+        "iptu": { "type": "number" },
+        "description": { "type": "string", "maxLength": 5000 },
+        "features": { "type": "array" },
+        "differentials": { "type": "array" },
+        "images": { "type": "array" },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "virtualTourUrl": { "type": "string", "maxLength": 500 },
+        "exclusive": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft", "sold"] },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "code", "slug", "title", "transactionType", "propertyType", "price", "city", "neighborhood", "status", "createdAt", "updatedAt"]
+    },
+    "Development": {
+      "title": "Development",
+      "description": "Real estate development / new construction project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "name": { "type": "string", "maxLength": 200 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "developer": { "type": "string", "maxLength": 160 },
+        "stage": { "type": "string", "enum": ["Lançamento", "Em construção", "Pronto para morar", "Projeto especial"] },
+        "description": { "type": "string", "maxLength": 5000 },
+        "startingPrice": { "type": "number" },
+        "images": { "type": "array" },
+        "typologies": { "type": "array" },
+        "differentials": { "type": "array" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "slug", "name", "neighborhood", "stage", "published", "updatedAt"]
+    },
+    "Region": {
+      "title": "Region",
+      "description": "Verified region or neighborhood served by UP Seven.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "headline": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "highlights": { "type": "array" },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "slug", "name", "city", "published", "updatedAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Editorial blog article or market guide.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "title": { "type": "string", "maxLength": 220 },
+        "category": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 15000 },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "author": { "type": "string", "maxLength": 120 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "slug", "title", "category", "published", "updatedAt"]
+    },
+    "MarketReport": {
+      "title": "MarketReport",
+      "description": "Real estate market report with verified source and reference date.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "title": { "type": "string", "maxLength": 220 },
+        "region": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "maxLength": 200 },
+        "referenceDate": { "type": "string", "maxLength": 40 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "metrics": { "type": "array" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "slug", "title", "source", "referenceDate", "published", "updatedAt"]
+    },
+    "VideoItem": {
+      "title": "VideoItem",
+      "description": "Audiovisual tour, reel, or institutional presentation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "thumbnail": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "duration": { "type": "string", "maxLength": 20 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "title", "category", "published", "updatedAt"]
+    },
+    "InstagramPost": {
+      "title": "InstagramPost",
+      "description": "Social Intelligence post imported or synced from @up_seven_imoveis_rj.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "permalink": { "type": "string", "maxLength": 500 },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "CAROUSEL_ALBUM", "VIDEO", "REELS"] },
+        "mediaUrl": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 2500 },
+        "category": { "type": "string", "maxLength": 80 },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "approved": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "mediaType", "category", "approved", "published", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Customer inquiry, VIP registration, visit request, or valuation lead (PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 180 },
+        "interest": { "type": "string", "maxLength": 120 },
+        "propertyTitle": { "type": "string", "maxLength": 200 },
+        "region": { "type": "string", "maxLength": 120 },
+        "source": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Novo", "Em atendimento", "Agendado", "Convertido", "Perdido"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "lgpdConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "name", "email", "interest", "status", "lgpdConsent", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial approved by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "serviceType": { "type": "string", "maxLength": 100 },
+        "propertyRef": { "type": "string", "maxLength": 140 },
+        "quote": { "type": "string", "maxLength": 1000 },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "clientName", "serviceType", "quote", "published", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question managed in admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "maxLength": 60 },
+        "question": { "type": "string", "maxLength": 300 },
+        "answer": { "type": "string", "maxLength": 2000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "category", "question", "answer", "published", "updatedAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "PII-free interaction event (page view, property view, WhatsApp click).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "eventType": { "type": "string", "enum": ["page_view", "property_view", "whatsapp_click"] },
+        "targetId": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "eventType", "targetId", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative activity log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "tenantId": { "type": "string", "maxLength": 128 },
+        "actor": { "type": "string", "maxLength": 180 },
+        "action": { "type": "string", "maxLength": 120 },
+        "resource": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "tenantId", "actor", "action", "resource", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/tenants/{tenantId}": { "schema": { "$ref": "#/entities/Tenant" }, "description": "Tenant configuration." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles." },
+    "/admins/{adminId}": { "schema": "object", "description": "Verified admin UID registry." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Public site configuration." },
+    "/properties/{propertyId}": { "schema": { "$ref": "#/entities/Property" }, "description": "Real estate listings." },
+    "/developments/{developmentId}": { "schema": { "$ref": "#/entities/Development" }, "description": "Real estate developments." },
+    "/regions/{regionId}": { "schema": { "$ref": "#/entities/Region" }, "description": "Served Rio de Janeiro regions." },
+    "/articles/{articleId}": { "schema": { "$ref": "#/entities/Article" }, "description": "Editorial articles." },
+    "/marketReports/{reportId}": { "schema": { "$ref": "#/entities/MarketReport" }, "description": "Market reports." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/VideoItem" }, "description": "Audiovisual gallery." },
+    "/instagramPosts/{postId}": { "schema": { "$ref": "#/entities/InstagramPost" }, "description": "Imported Instagram posts." },
+    "/leads/{leadId}": { "schema": { "$ref": "#/entities/Lead" }, "description": "LGPD-consented leads (PII)." },
+    "/testimonials/{testimonialId}": { "schema": { "$ref": "#/entities/Testimonial" }, "description": "Client testimonials." },
+    "/faqs/{faqId}": { "schema": { "$ref": "#/entities/FaqItem" }, "description": "FAQ entries." },
+    "/analytics/{eventId}": { "schema": { "$ref": "#/entities/AnalyticsEvent" }, "description": "Telemetry events." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Admin audit trail." },
+    "/landingPages/{pageId}": { "schema": "object", "description": "Custom campaign landing pages." },
+    "/campaigns/{campaignId}": { "schema": "object", "description": "Marketing campaigns." },
+    "/media/{mediaId}": { "schema": "object", "description": "Uploaded media metadata." },
+    "/aiJobs/{jobId}": { "schema": "object", "description": "AI Studio jobs." },
+    "/profiles/{profileId}": { "schema": "object", "description": "Team profiles." }
+  }
+}
